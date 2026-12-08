@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const db = require("./app/models");
+const seedInitialData = require("./app/models/seed");
 
 const app = express();
 
@@ -20,8 +21,9 @@ app.use(express.urlencoded({ extended: true }));
 async function syncDatabaseWithRetry(maxAttempts = 10, delayMs = 2000) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      await db.sequelize.sync();
+      await db.sequelize.sync({ alter: true });
       console.log("Synced db.");
+      await seedInitialData(db);
       return;
     } catch (err) {
       console.log(`Failed to sync db (attempt ${attempt}/${maxAttempts}): ${err.message}`);

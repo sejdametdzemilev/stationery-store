@@ -12,6 +12,11 @@ module.exports = (sequelize, Sequelize) => {
     brand: {
       type: Sequelize.STRING
     },
+    unit: {
+      type: Sequelize.STRING,
+      allowNull: false,
+      defaultValue: "шт"
+    },
     description: {
       type: Sequelize.TEXT
     },

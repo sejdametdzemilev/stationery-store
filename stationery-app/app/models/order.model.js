@@ -10,6 +10,14 @@ module.exports = (sequelize, Sequelize) => {
       allowNull: false,
       defaultValue: 0
     },
+    payment_method: {
+      type: Sequelize.STRING,
+      allowNull: false,
+      defaultValue: "card"
+    },
+    delivery_address: {
+      type: Sequelize.STRING
+    },
     order_date: {
       type: Sequelize.DATE,
       allowNull: false,
