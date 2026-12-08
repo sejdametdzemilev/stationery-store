@@ -22,6 +22,7 @@
 │   │   │   └── db.config.js
 │   │   └── models/
 │   │       ├── index.js
+│   │       ├── references.model.js
 │   │       ├── seed.js
 │   │       ├── category.model.js
 │   │       ├── supplier.model.js

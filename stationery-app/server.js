@@ -21,7 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 async function syncDatabaseWithRetry(maxAttempts = 10, delayMs = 2000) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      await db.sequelize.sync({ alter: true });
+      await db.sequelize.sync();
       console.log("Synced db.");
       await seedInitialData(db);
       return;
